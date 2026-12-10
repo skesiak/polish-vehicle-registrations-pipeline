@@ -9,6 +9,7 @@ from pathlib import Path
 MAX_ATTEMPTS = 8
 REQUEST_DELAY = 2.0
 RAW_DIR = Path("data/raw")
+SKIPPED_LOG = RAW_DIR / "skipped.txt"
 BASE_URL = "https://api.cepik.gov.pl/pojazdy"
 LIMIT = 200
 FIELDS = (
@@ -33,8 +34,8 @@ class LegacyTLSAdapter(HTTPAdapter):
 
 
 
-def fetch_page(url):
-
+def fetch_page(session, url):
+    status = None  # stays None if every attempt fails before a response arrives
     for attempt in range(MAX_ATTEMPTS):
         try:
             answer = session.get(url, timeout=30)
@@ -78,40 +79,59 @@ def month_periods(start_year, start_month, count):
 
     return periods
 
-session = requests.Session()
-session.mount("https://", LegacyTLSAdapter())
-session.headers.update({"User-Agent": "polish-fleet-pipeline/0.1"})
+def make_session():
+    session = requests.Session()
+    session.mount("https://", LegacyTLSAdapter())
+    session.headers.update({"User-Agent": "polish-fleet-pipeline/0.1"})
+    return session
 
 
-RAW_DIR.mkdir(parents=True, exist_ok=True)
-for voivodeship in VOIVODESHIPS:
-    print(f"=== {voivodeship} ===")
-    for period, date_from, date_to in month_periods(2024, 7, 24):
-        print(f"=== {period} ===")
-        url = (
-            f"{BASE_URL}?wojewodztwo={voivodeship}"
-            f"&data-od={date_from}&data-do={date_to}"
-            f"&limit={LIMIT}&page=1"
-            f"&fields={FIELDS}"
-        )
-        page_num = 1
+def main():
+    session = make_session()
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    skipped = []
 
-        while url:
-            path = RAW_DIR / f"pojazdy_{voivodeship}_{period}_p{page_num:04d}.json"
+    for voivodeship in VOIVODESHIPS:
+        print(f"=== {voivodeship} ===")
+        for period, date_from, date_to in month_periods(2024, 7, 24):
+            print(f"=== {period} ===")
+            url = (
+                f"{BASE_URL}?wojewodztwo={voivodeship}"
+                f"&data-od={date_from}&data-do={date_to}"
+                f"&limit={LIMIT}&page=1"
+                f"&fields={FIELDS}"
+            )
+            page_num = 1
 
-            if path.exists():
-                page = json.loads(path.read_text(encoding="utf-8"))
-                print(f"Page {page_num} - cached")
-            else:
-                try:
-                    page = fetch_page(url)
-                except RuntimeError as e:
-                    print(f"  SKIP: {e}")
-                    break
-                path.write_text(json.dumps(page, ensure_ascii=False), encoding="utf-8")
-                print(f"Page {page_num}, {len(page['data'])} records")
-                time.sleep(REQUEST_DELAY)
+            while url:
+                path = RAW_DIR / f"pojazdy_{voivodeship}_{period}_p{page_num:04d}.json"
 
-            url = page["links"].get("next")
-            page_num += 1
+                if path.exists():
+                    page = json.loads(path.read_text(encoding="utf-8"))
+                    print(f"Page {page_num} - cached")
+                else:
+                    try:
+                        page = fetch_page(session, url)
+                    except RuntimeError as e:
+                        print(f"  SKIP: {e}")
+                        skipped.append(f"{voivodeship}\t{period}\tpage {page_num}\t{e}")
+                        break
+                    path.write_text(json.dumps(page, ensure_ascii=False), encoding="utf-8")
+                    print(f"Page {page_num}, {len(page['data'])} records")
+                    time.sleep(REQUEST_DELAY)
 
+                url = page["links"].get("next")
+                page_num += 1
+
+    # a rerun picks up cached pages, so the log always describes the latest run
+    if skipped:
+        SKIPPED_LOG.write_text("\n".join(skipped) + "\n", encoding="utf-8")
+        print(f"\n{len(skipped)} region-months are incomplete, see {SKIPPED_LOG}")
+        print("Run the script again to fill them in.")
+    else:
+        SKIPPED_LOG.unlink(missing_ok=True)
+        print("\nAll region-months downloaded.")
+
+
+if __name__ == "__main__":
+    main()
