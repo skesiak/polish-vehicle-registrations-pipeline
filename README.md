@@ -247,9 +247,6 @@ runs all tests and saves a new copy of the cleaned data to
 - `data/reference/` – region codes and names
 - `data/release/` – the cleaned data file (not in git, see above)
 - `charts/` – charts made by `src/make_charts.py`
-- `profiler/`, `scripts/`, `data/samples/` – a separate university project:
-  a Python tool that profiles CSV files, tested on samples of this data.
-  It is not part of the pipeline.
 
 ## Data source
 
