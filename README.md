@@ -256,3 +256,6 @@ runs all tests and saves a new copy of the cleaned data to
 Vehicle data comes from CEPiK, the Polish central register of vehicles and
 drivers, published by the Ministry of Digital Affairs at
 [api.cepik.gov.pl](https://api.cepik.gov.pl).
+
+The code is under the MIT license (see `LICENSE`). The license does not
+cover the CEPiK data.
