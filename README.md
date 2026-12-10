@@ -191,10 +191,10 @@ or in WSL. In PowerShell, type `curl.exe` instead of `curl`.
 ### Quick way: use the published data
 
 The cleaned data is published as one file (about 50 MB) with each
-[release](https://github.com/skesiak/polish-fleet-pipeline/releases).
+[release](https://github.com/skesiak/polish-vehicle-registrations-pipeline/releases).
 
 ```bash
-curl -L -o data/release/stg_vehicles.parquet --create-dirs https://github.com/skesiak/polish-fleet-pipeline/releases/latest/download/stg_vehicles.parquet
+curl -L -o data/release/stg_vehicles.parquet --create-dirs https://github.com/skesiak/polish-vehicle-registrations-pipeline/releases/latest/download/stg_vehicles.parquet
 ```
 
 ```bash

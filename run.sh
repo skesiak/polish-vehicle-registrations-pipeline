@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# polish-fleet-pipeline: full rebuild of the database, tests and charts.
+# Full rebuild of the database, tests and charts.
 # Usage: ./run.sh
 #
 # Two ways to build, picked automatically:
@@ -10,7 +10,7 @@ set -euo pipefail
 
 DB="fleet.duckdb"
 PARQUET="data/release/stg_vehicles.parquet"
-RELEASE_URL="https://github.com/skesiak/polish-fleet-pipeline/releases/latest/download/stg_vehicles.parquet"
+RELEASE_URL="https://github.com/skesiak/polish-vehicle-registrations-pipeline/releases/latest/download/stg_vehicles.parquet"
 
 run_tests() {
     local results

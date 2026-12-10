@@ -82,7 +82,7 @@ def month_periods(start_year, start_month, count):
 def make_session():
     session = requests.Session()
     session.mount("https://", LegacyTLSAdapter())
-    session.headers.update({"User-Agent": "polish-fleet-pipeline/0.1"})
+    session.headers.update({"User-Agent": "polish-vehicle-registrations-pipeline/0.1"})
     return session
 
 
