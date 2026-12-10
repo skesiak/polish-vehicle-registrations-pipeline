@@ -14,3 +14,4 @@ notes/
 data/samples/
 !data/samples/
 !data/samples/*.csv
+data/release/
