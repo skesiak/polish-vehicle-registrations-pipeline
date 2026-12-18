@@ -11,6 +11,10 @@ vehicles on the road, not only new registrations, so it stays open.
 It downloads two years of registrations, loads them into DuckDB, cleans them
 with SQL, checks them with data tests and runs a few analyses.
 
+**[Interactive dashboard on Tableau Public](https://public.tableau.com/app/profile/szymon.k.siak/viz/Polishvehicleregistrations2024-2026/Overview)**:
+trends, fuels and brands, and a regional comparison. Its data comes from
+`sql/export_tableau.sql`.
+
 ## Key findings
 
 - [About 1 in 9 new cars now comes from a Chinese brand](#chinese-brands-are-growing-fast),
@@ -164,6 +168,9 @@ CEPiK API → JSON files → raw table → cleaned table → monthly summary →
    totals match between tables. The build stops if any check fails.
 6. **Analyse** (`sql/analysis/`, `src/make_charts.py`). One query for each
    finding. The chart script runs them and saves the charts.
+7. **Export** (`sql/export_tableau.sql`). Writes two small CSV files for the
+   Tableau dashboard to `data/tableau/`. They hold counts and age sums, not
+   averages, so Tableau can add them up to any region or month.
 
 ## Cleaning decisions
 
@@ -250,6 +257,7 @@ runs all tests and saves a new copy of the cleaned data to
 - `data/reference/` – region codes and names
 - `data/release/` – the cleaned data file (not in git, see above)
 - `charts/` – charts made by `src/make_charts.py`
+- `data/tableau/` – files for the dashboard (not in git, made by `run.sh`)
 
 ## Data source
 
