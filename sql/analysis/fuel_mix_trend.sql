@@ -4,7 +4,7 @@ WITH monthly AS (
     SELECT
         period,
         condition,
-        CASE WHEN fuel_category IN ('petrol', 'diesel', 'hybrid_petrol', 'electric')
+        CASE WHEN fuel_category IN ('petrol', 'diesel', 'hybrid_petrol', 'hybrid_diesel', 'electric')
              THEN fuel_category ELSE 'other' END AS fuel,
         SUM(registrations) AS registrations
     FROM fct_registrations_monthly

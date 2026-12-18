@@ -63,6 +63,9 @@ Among new cars, petrol hybrids grew from about 3 in 10 to almost 4 in 10.
 Since January 2026 they have been clearly ahead of plain petrol cars. Diesel
 lost share.
 
+Diesel hybrids are a small group, about 1 in 40 new cars. They are almost all
+Mercedes-Benz, BMW and Audi, and their share slowly went down.
+
 Electric cars rose to about 1 in 9 new cars in December 2025. In early 2026
 they fell back to about 1 in 20.
 
