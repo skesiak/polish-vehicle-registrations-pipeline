@@ -106,6 +106,7 @@ fuels = [
     ("hybrid_petrol", "Petrol hybrid", BLUE),
     ("petrol", "Petrol", ORANGE),
     ("diesel", "Diesel", AQUA),
+    ("hybrid_diesel", "Diesel hybrid", RED),
     ("electric", "Electric", YELLOW),
     ("other", "LPG and other", GREY),
 ]
@@ -127,7 +128,7 @@ for ax, condition, panel_title in zip(axes, ["new", "used"], ["New cars", "Used 
     ax.set_ylim(0, 55)
     ax.yaxis.set_major_formatter(mticker.PercentFormatter(decimals=0))
     format_month_axis(ax)
-fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=5,
+fig.legend(*axes[0].get_legend_handles_labels(), loc="upper right", ncol=3,
            frameon=False, bbox_to_anchor=(0.98, 0.9), fontsize=9)
 add_titles(fig, "Among new cars, hybrids overtook petrol. Used cars barely changed",
            "Share of registrations by fuel, by month")

@@ -78,5 +78,9 @@ echo "=== 5/5 making charts ==="
 python src/make_charts.py
 echo "Charts saved in charts/"
 
+mkdir -p data/tableau
+duckdb "$DB" -f sql/export_tableau.sql
+echo "Tableau files saved in data/tableau/"
+
 echo ""
 echo "Done. Database: $DB"
